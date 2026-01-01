@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="lb">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Holzspéin — Liwwerung 24/7 | Groussbus-Wahl</title>
+  <meta name="description" content="Holzspéin – 6€ pro 5 kg. Liwwerung zu Groussbus-Wahl an Ëmgéigend. 24/7 op. Kontakt: 621 461 667." />
+
+  <style>
+    :root{
+      --bg0:#050611;
+      --bg1:#070a1b;
+      --card:rgba(255,255,255,.06);
+      --card2:rgba(255,255,255,.10);
+      --text:#e9ecff;
+      --muted:rgba(233,236,255,.72);
+      --line:rgba(255,255,255,.12);
+      --a:#7c5cff;
+      --b:#14f1ff;
+      --c:#ff7ad9;
+      --ok:#45ffa6;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 900px at 10% -10%, rgba(124,92,255,.35), transparent 60%),
+        radial-gradient(900px 700px at 95% 5%, rgba(20,241,255,.25), transparent 55%),
+        radial-gradient(900px 900px at 65% 105%, rgba(255,122,217,.22), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    /* animated grid */
+    .grid{
+      position:fixed; inset:0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(700px 500px at 50% 0%, rgba(0,0,0,1), rgba(0,0,0,0));
+      opacity:.55;
+      pointer-events:none;
+      transform: translateZ(0);
+      animation: drift 18s linear infinite;
+    }
+    @keyframes drift{
+      0%{background-position:0 0}
+      100%{background-position: 220px 160px}
+    }
+
+    /* glow blobs */
+    .blob{
+      position:fixed; border-radius:999px; filter: blur(42px);
+      opacity:.45; pointer-events:none;
+      mix-blend-mode: screen;
+      transform: translateZ(0);
+    }
+    .blob.one{width:520px;height:520px;left:-140px;top:-180px;background:rgba(124,92,255,.55)}
+    .blob.two{width:460px;height:460px;right:-160px;top:-140px;background:rgba(20,241,255,.45)}
+    .blob.three{width:520px;height:520px;left:20%;bottom:-260px;background:rgba(255,122,217,.35)}
+
+    a{color:inherit}
+    .wrap{max-width:1100px;margin:0 auto;padding:26px 18px 80px}
+    header{
+      position:sticky; top:0; z-index:20;
+      background: linear-gradient(180deg, rgba(5,6,17,.88), rgba(5,6,17,.55) 60%, rgba(5,6,17,0));
+      backdrop-filter: blur(10px);
+    }
+    .nav{
+      max-width:1100px;margin:0 auto;
+      padding:14px 18px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px
+    }
+    .logo{
+      width:34px;height:34px;border-radius:12px;
+      background:
+        radial-gradient(16px 16px at 25% 25%, rgba(255,255,255,.8), transparent 60%),
+        linear-gradient(135deg, var(--a), var(--b));
+      box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 12px 30px rgba(124,92,255,.25);
+    }
+    .navlinks{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+    .navlinks a{
+      text-decoration:none;
+      color:var(--muted);
+      font-weight:600;
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid transparent;
+    }
+    .navlinks a:hover{
+      color:var(--text);
+      border-color: rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+    }
+
+    .hero{
+      padding:56px 0 28px;
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr}
+      .nav{flex-direction:column;align-items:flex-start}
+      .navlinks{justify-content:flex-start}
+    }
+
+    .panel{
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .panel::before{
+      content:"";
+      position:absolute;inset:-2px;
+      background: radial-gradient(600px 220px at 20% 10%, rgba(20,241,255,.18), transparent 60%),
+                  radial-gradient(520px 260px at 70% 0%, rgba(124,92,255,.18), transparent 55%),
+                  radial-gradient(520px 260px at 60% 110%, rgba(255,122,217,.12), transparent 55%);
+      pointer-events:none;
+    }
+    .panel > *{position:relative}
+
+    .heroMain{padding:30px 26px}
+    .kicker{
+      display:inline-flex;gap:8px;align-items:center;
+      font-weight:700;
+      color: rgba(233,236,255,.86);
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .dot{
+      width:8px;height:8px;border-radius:999px;background:var(--ok);
+      box-shadow: 0 0 18px rgba(69,255,166,.7);
+    }
+
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(30px, 4vw, 50px);
+      line-height:1.05;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size: 16px;
+      line-height:1.6;
+      max-width: 60ch;
+    }
+
+    .ctaRow{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .btn{
+      display:inline-flex;gap:10px;align-items:center;justify-content:center;
+      text-decoration:none;
+      padding:12px 14px;
+      border-radius: 14px;
+      font-weight:800;
+      letter-spacing:.2px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      box-shadow: 0 10px 30px rgba(0,0,0,.30);
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09)}
+    .btnPrimary{
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(20,241,255,.78));
+      border-color: rgba(255,255,255,.18);
+    }
+    .btnPrimary:hover{filter: saturate(1.12)}
+    .tiny{
+      font-size: 12.5px;
+      color: rgba(233,236,255,.68);
+    }
+
+    .heroSide{padding:22px}
+    .priceCard{
+      display:grid;gap:12px;
+    }
+    .price{
+      padding:16px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .price strong{font-size: 30px; letter-spacing:-.4px}
+    .price span{display:block;color:var(--muted);margin-top:6px}
+    .chips{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{
+      padding:9px 10px;border-radius:999px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.12);
+      color: rgba(233,236,255,.86);
+      font-weight:700;
+      font-size: 13px;
+    }
+
+    section{padding:22px 0}
+    .grid2{
+      display:grid;grid-template-columns:1fr 1fr;gap:16px;
+    }
+    @media (max-width: 900px){
+      .grid2{grid-template-columns:1fr}
+    }
+
+    .card{padding:18px}
+    .titleRow{
+      display:flex;align-items:center;justify-content:space-between;gap:12px
+    }
+    h2{
+      margin:0;
+      font-size: 20px;
+      letter-spacing:-.2px;
+    }
+    .p{margin:10px 0 0;color:var(--muted);line-height:1.6}
+    .list{margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.7}
+    .list li{margin:6px 0}
+
+    .divider{
+      height:1px;background: rgba(255,255,255,.10);
+      margin:18px 0 0;
+    }
+
+    .contactBox{
+      display:grid;gap:12px;
+      padding:18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+    }
+
+    .footer{
+      margin-top:30px;
+      color: rgba(233,236,255,.55);
+      font-size: 12.5px;
+    }
+    .badge{
+      font-weight:800;
+      color: rgba(233,236,255,.92);
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.12);
+      padding:6px 10px;border-radius:999px;
+      display:inline-flex;align-items:center;gap:8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+  <div class="blob three"></div>
+  <div class="grid" aria-hidden="true"></div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>Holzspéin</div>
+        <span class="badge"><span class="dot"></span> 24/7 op</span>
+      </div>
+      <nav class="navlinks" aria-label="Navigatioun">
+        <a href="#produit">Produit</a>
+        <a href="#liwwerung">Liwwerung</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-label="Start">
+      <div class="panel heroMain">
+        <div class="kicker"><span class="dot"></span> Groussbus-Wahl • Liwwerung • Schnell & einfach</div>
+        <h1>Holzspéin fir däin Alldag — <br/>futuristesch simpel bestallt.</h1>
+        <p class="sub">
+          <strong>6 € pro 5 kg</strong>. Mir liwweren zu <strong>Groussbus-Wahl</strong> an (op Ufro) an d’Ëmgéigend.
+          Kontaktéier eis zu all Moment — <strong>24/7 op</strong>.
+        </p>
+
+        <div class="ctaRow">
+          <a class="btn btnPrimary" id="callBtn" href="tel:+352621461667">Uruffen: 621 461 667</a>
+          <a class="btn" id="waBtn" href="#" rel="noopener">WhatsApp schreiwen</a>
+          <span class="tiny">Tip: Klick op WhatsApp setzt eng fäerdeg Noriicht an.</span>
+        </div>
+
+        <div class="divider"></div>
+        <p class="tiny" style="margin-top:14px;">
+          Präis: 6 € / 5 kg • Verfügbar: 24/7 • Regioun: Groussbus-Wahl
+        </p>
+      </div>
+
+      <aside class="panel heroSide" aria-label="Highlights">
+        <div class="priceCard">
+          <div class="price">
+            <strong>6 €</strong>
+            <span>pro 5 kg Holzspéin</span>
+          </div>
+          <div class="chips">
+            <div class="chip">Liwwerung</div>
+            <div class="chip">24/7 op</div>
+            <div class="chip">Groussbus-Wahl</div>
+            <div class="chip">Direkt Kontakt</div>
+          </div>
+          <p class="tiny">
+            Wann s du wëlls, kënne mir hei nach Fotoen vun de Säck / Qualitéit / Lager dobäisetzen.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="produit" class="grid2" aria-label="Produit">
+      <div class="panel card">
+        <div class="titleRow">
+          <h2>Produit</h2>
+        </div>
+        <p class="p">
+          <strong>Holzspéin</strong> am praktesche Sack. Ideal wann s du eng séier, propper Léisung wëlls.
+          (Mir kënnen hei nach genee Uwendungsberäicher ergänzen: z. B. Uewen/Kamäin, Anzünd, Stall, Gaart, asw.)
+        </p>
+        <ul class="list">
+          <li>Eenheet: <strong>5 kg</strong></li>
+          <li>Präis: <strong>6 € pro Sack</strong></li>
+          <li>Disponibilitéit: <strong>24/7</strong></li>
+        </ul>
+      </div>
+
+      <div class="panel card">
+        <div class="titleRow">
+          <h2>Bestellung</h2>
+        </div>
+        <p class="p">
+          Ganz einfach: schreiw op WhatsApp oder ruff un. So kënne mir Quantitéit a Liwweradress direkt klären.
+        </p>
+        <ul class="list">
+          <li>Telefon / WhatsApp: <strong>621 461 667</strong></li>
+          <li>Standuert: <strong>Groussbus-Wahl</strong></li>
+          <li>Op: <strong>24/7</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="liwwerung" class="grid2" aria-label="Liwwerung">
+      <div class="panel card">
+        <h2>Liwwerung</h2>
+        <p class="p">
+          Mir liwweren zu Groussbus-Wahl. Fir aner Plazen an der Ëmgéigend: just kuerz schreif / uruffen.
+          (Hei kënne mir nach konkret Gemengen an e Minimum-Commande ergänzen.)
+        </p>
+        <ul class="list">
+          <li>Liwwerung: <strong>Jo</strong></li>
+          <li>Zäitfënster: <strong>24/7 op Ufro</strong></li>
+          <li>Bezuelung: <em>(so wéi s du et maachs — Cash / Payconiq / Iwwerweisung)</em></li>
+        </ul>
+      </div>
+
+      <div class="panel card">
+        <h2>Qualitéit & Vertrauen</h2>
+        <p class="p">
+          Dës Sektioun ass ideal fir eng kuerz, staark Ausso: wou d’Holz hierkënnt, wéi dréchen et ass,
+          a firwat d’Clienten et gären huelen. Wann s du mir 2–3 Punkten ginns, maachen ech dat verkafsstaark.
+        </p>
+      </div>
+    </section>
+
+    <section id="faq" class="grid2" aria-label="FAQ">
+      <div class="panel card">
+        <h2>FAQ</h2>
+        <ul class="list">
+          <li><strong>Wéi vill kascht et?</strong> 6 € pro 5 kg.</li>
+          <li><strong>Liwwert dir?</strong> Jo, zu Groussbus-Wahl an op Ufro an d’Ëmgéigend.</li>
+          <li><strong>Sidd dir ëmmer op?</strong> Jo, 24/7 — beschte per WhatsApp kuerz schreiwen.</li>
+        </ul>
+      </div>
+
+      <div class="panel card">
+        <h2>Kuerz & kloer</h2>
+        <p class="p">
+          Dëst ass déi Plaz fir eng staark “Trust”-Linn, z. B.:
+          “Schnell. Fair. Lokal.” oder “Lokal Holzspéin, direkt geliwwert.”
+          Ech kann dir 10 Slogans maachen, wann s du wëlls.
+        </p>
+      </div>
+    </section>
+
+    <section id="kontakt" aria-label="Kontakt">
+      <div class="panel contactBox">
+        <div class="titleRow">
+          <h2>Kontakt</h2>
+          <span class="badge"><span class="dot"></span> Direkt Äntwert (sou séier wéi méiglech)</span>
+        </div>
+        <div class="ctaRow">
+          <a class="btn btnPrimary" href="tel:+352621461667">Uruffen: 621 461 667</a>
+          <a class="btn" id="waBtn2" href="#" rel="noopener">WhatsApp schreiwen</a>
+        </div>
+        <p class="tiny">
+          Hinweis: Wann’s du eng Domain wëlls (z. B. holzspein.lu), kënne mir dat och plangen.
+        </p>
+      </div>
+
+      <div class="footer">
+        © <span id="year"></span> Holzspéin — Groussbus-Wahl • 24/7 op • 621 461 667
+        <div style="margin-top:8px;">
+          <span style="opacity:.75;">Impressum/Datenschutz:</span> (kann ech dir och als kuerz Standard-Text maachen, wann néideg)
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // WhatsApp link with prefilled message (Luxembourg number without spaces)
+    const phone = "352621461667";
+    const msg = encodeURIComponent("Moien, ech géif gär Holzspéin bestellen. Präis 6€ pro 5 kg. Kënnt dir liwweren? Meng Adress ass: ___ . Quantitéit: ___ Säck.");
+    const waUrl = `https://wa.me/${phone}?text=${msg}`;
+
+    document.getElementById("waBtn").href = waUrl;
+    document.getElementById("waBtn2").href = waUrl;
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
